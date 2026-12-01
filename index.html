@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><title>IV Rides Prototype</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f3f4f7;--card:#fff;--tx:#14213d;--mut:#6b7280;--ac:#0b5fff;--ac2:#e8f0ff;--gold:#f5a524;--ok:#12a150;--bd:#e5e7eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--card:#181e27;--tx:#eef2f8;--mut:#9aa4b2;--ac:#5b92ff;--ac2:#1b2a47;--bd:#2a3340}}
-:root[data-theme="dark"]{--bg:#0d1117;--card:#181e27;--tx:#eef2f8;--mut:#9aa4b2;--ac:#5b92ff;--ac2:#1b2a47;--bd:#2a3340}
+:root{--mland:#f1eee8;--mhill:#e3e8d8;--mhill2:#d3dbc4;--mwater:#a8d4f5;--msand:#f3e6bd;--mroad:#fff;--mcase:#d2d2d2;--mfw:#fbd36b;--mfwcase:#e3a73d;--mpark:#c5e5be;--mcampus:#e6e0d1;--mairport:#dedede;--mlab:#6b7280;--mrcase:#fff;--bg:#f3f4f7;--card:#fff;--tx:#14213d;--mut:#6b7280;--ac:#0b5fff;--ac2:#e8f0ff;--gold:#f5a524;--ok:#12a150;--bd:#e5e7eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--card:#181e27;--tx:#eef2f8;--mut:#9aa4b2;--ac:#5b92ff;--ac2:#1b2a47;--bd:#2a3340;--mland:#1d232b;--mhill:#222b27;--mhill2:#2b362f;--mwater:#16324f;--msand:#3a3a33;--mroad:#323a47;--mcase:#171b21;--mfw:#8a6a22;--mfwcase:#4d3a14;--mpark:#1c3a2b;--mcampus:#272d36;--mairport:#2a2f37;--mlab:#9aa4b2;--mrcase:#0d1117}}
+:root[data-theme="dark"]{--bg:#0d1117;--card:#181e27;--tx:#eef2f8;--mut:#9aa4b2;--ac:#5b92ff;--ac2:#1b2a47;--bd:#2a3340;--mland:#1d232b;--mhill:#222b27;--mhill2:#2b362f;--mwater:#16324f;--msand:#3a3a33;--mroad:#323a47;--mcase:#171b21;--mfw:#8a6a22;--mfwcase:#4d3a14;--mpark:#1c3a2b;--mcampus:#272d36;--mairport:#2a2f37;--mlab:#9aa4b2;--mrcase:#0d1117}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center}
 #app{width:100%;max-width:410px;height:100vh;height:100dvh;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
@@ -18,7 +18,7 @@ p{margin:0;color:var(--mut);font-size:14px;line-height:1.4}
 .btn.sec{background:var(--ac2);color:var(--ac)}.btn:disabled{opacity:.4}
 input,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px;margin-top:6px}
 label{font-size:13px;font-weight:600;display:block;margin-top:12px}
-.seg{display:flex;background:var(--ac2);border-radius:14px;padding 4px;padding:4px;margin-bottom:14px}
+.seg{display:flex;background:var(--ac2);border-radius:14px;padding:4px;margin-bottom:14px}
 .seg button{flex:1;border:0;background:none;padding:10px;border-radius:11px;font-weight:600;color:var(--ac);font-size:14px;cursor:pointer}
 .seg button.on{background:var(--ac);color:#fff}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:4px}
@@ -26,7 +26,8 @@ label{font-size:13px;font-weight:600;display:block;margin-top:12px}
 .chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .av{width:42px;height:42px;border-radius:50%;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-weight:700;flex:none}
 .price{font-size:20px;font-weight:700;color:var(--ac)}
-.tag{font-size:12px;background:var(--ac2);color:var(--ac);padding:3px 8px;border-radius:8px;font-weight:600}
+.cap{font-size:11px;margin-top:2px}
+.tag{font-size:12px;background:var(--ac2);color:var(--ac);padding:3px 8px;border-radius:8px;font-weight:600;white-space:nowrap}
 .tag.g{background:#12a15022;color:var(--ok)}.tag.y{background:#f5a52433;color:#b36b00}
 nav{display:flex;border-top:1px solid var(--bd);background:var(--card);padding:8px 0 10px}
 nav button{flex:1;border:0;background:none;color:var(--mut);font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -35,108 +36,352 @@ nav button span{font-size:20px}nav button.on{color:var(--ac);font-weight:700}
 .big{text-align:center;padding:30px 0}.big .em{font-size:56px}
 #scr.blue{display:flex;flex-direction:column;justify-content:center;padding-bottom:96px;background:linear-gradient(165deg,#8fd3ff 0%,#5aa2ff 55%,#7c9cff 100%);color:#fff}#scr.blue p,#scr.blue .note,#scr.blue label{color:#ffffffdd}#scr.blue .btn{background:#fff;color:#2f6fe0}#scr.blue input{border-color:transparent}
 .sw{flex:none;width:48px;height:28px;border-radius:14px;border:0;background:var(--bd);position:relative;cursor:pointer}.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.sw.on{background:var(--ok)}.sw.on i{left:23px}
-.toast{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:#14213d;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:5}
-.seats{display:flex;gap:6px}.seat{width:18px;height:18px;border-radius:5px;background:var(--ac)}.seat.x{background:var(--bd)}
+.toast{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:#14213d;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:5;white-space:nowrap}
+.seats{display:flex;gap:6px}.seats.sm{gap:4px}.seats.sm .seat{width:13px;height:13px;border-radius:4px}.seat{width:18px;height:18px;border-radius:5px;background:var(--ac)}.seat.x{background:var(--bd)}
 .note{font-size:12px;color:var(--mut);margin-top:8px}
+.sbtn{border:0;background:var(--ac);color:#fff;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;flex:none}.sbtn.sec{background:var(--ac2);color:var(--ac)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.stat{flex:1 1 68px;text-align:center;background:var(--ac2);border-radius:12px;padding:8px 4px}.stat b{display:block;font-size:16px;color:var(--ac)}.stat span{font-size:11px;color:var(--mut)}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:8px 0;border-top:1px solid var(--bd)}
+.prow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--bd)}.prow:first-child{border-top:0}
+.stack{display:flex}.stack .av{width:26px;height:26px;font-size:10px;margin-left:-8px;border:2px solid var(--card)}.stack .av:first-child{margin-left:0}
+#scr.chat{display:flex;flex-direction:column;overflow:hidden;padding-bottom:12px}
+#scr.chat .back{align-self:flex-start;flex:none}
+.msgs{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0}
+.bub{max-width:80%;padding:9px 12px;border-radius:16px;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;background:var(--ac);color:#fff;border-bottom-right-radius:4px}
+.bub.them{align-self:flex-start;background:var(--card);border:1px solid var(--bd);border-bottom-left-radius:4px}
+.bub small{display:block;font-size:10px;opacity:.65;margin-top:3px}.bub .who{display:block;font-size:11px;color:var(--ac);margin-bottom:2px}
+.sysm{align-self:center;font-size:12px;color:var(--mut);text-align:center;padding:4px 10px}
+.cin{display:flex;gap:8px;flex:none}.cin input{margin-top:0}.cin button{flex:none;width:48px;border-radius:12px;border:0;background:var(--ac);color:#fff;cursor:pointer;display:grid;place-items:center}
 </style></head><body><div id="app"><div id="scr"></div><nav id="nav" style="display:none"></nav></div>
 <script>
-const DEST=["All","Trader Joe’s","Costco","Ralphs","State Street","SB Airport","Amtrak","Cottage Hospital","SBCC","LAX"];
-let S={name:"Lauren Dent",year:"Freshman",phone:"",role:"Rider",view:"list",mt:null,wo:false,screen:"welcome",tab:"rides",mode:"find",filter:"All",sel:null,email:"",booked:[],posted:[],post:{kind:"drive",dest:"",women:false,day:"Sat",time:"2:00 PM",seats:3,price:4}};
+const IVN="Isla Vista";
+const PLACES=[IVN,"Costco","Trader Joe’s","Ralphs","State Street","SB Airport","Amtrak","Cottage Hospital","LAX"];
+const DEST=["All",...PLACES.slice(1)];
+// ll = approximate lat/lon, xy = position on the schematic map
+const PL={
+[IVN]:{ll:[34.4115,-119.8575],xy:[90,268]},
+"Costco":{ll:[34.4350,-119.8745],xy:[170,158]},
+"Trader Joe’s":{ll:[34.4370,-119.8300],xy:[238,160]},
+"Ralphs":{ll:[34.4420,-119.8200],xy:[278,152]},
+"SB Airport":{ll:[34.4262,-119.8404],xy:[282,243]},
+"Cottage Hospital":{ll:[34.4300,-119.7140],xy:[500,220]},
+"State Street":{ll:[34.4140,-119.6980],xy:[545,255]},
+"Amtrak":{ll:[34.4130,-119.6900],xy:[560,272]},
+"LAX":{ll:[33.9416,-118.4085],xy:[690,372]}};
+// miles / minutes from Isla Vista (either direction)
+const IVT={"Costco":[4.1,10],"Trader Joe’s":[4.6,11],"Ralphs":[5.6,13],"SB Airport":[4.3,10],"Cottage Hospital":[11.8,19],"State Street":[10.6,18],"Amtrak":[10.9,18],"LAX":[100,105]};
+const PEOPLE={
+"Maya R.":{sc:"UCSB",yr:"Junior",f:["Dani M.","Ava P.","Tyler S."]},
+"Jordan T.":{sc:"UCSB",yr:"Sophomore",f:["Zoe H.","Omar F."]},
+"Priya S.":{sc:"UCSB",yr:"Senior",f:["Kai N.","Lena G.","Zoe H.","Dani M."]},
+"Ethan L.":{sc:"UCSB",yr:"Grad student",f:["Bri C.","Mateo D."]},
+"Camila V.":{sc:"UCSB",yr:"Junior",f:["Dani M.","Kai N.","Hannah J."]},
+"Sam K.":{sc:"UCSB",yr:"Sophomore",f:["Hannah J."]},
+"Noah W.":{sc:"UCSB",yr:"Senior",f:["Ava P.","Kai N."]},
+"Dani M.":{sc:"UCSB",yr:"Sophomore",f:["Maya R.","Priya S.","Camila V.","Ava P."]},
+"Ava P.":{sc:"UCSB",yr:"Freshman",f:["Maya R.","Noah W.","Dani M."]},
+"Zoe H.":{sc:"UCSB",yr:"Junior",f:["Jordan T.","Priya S.","Diego P."]},
+"Kai N.":{sc:"UCSB",yr:"Senior",f:["Priya S.","Camila V.","Noah W."]},
+"Tyler S.":{sc:"UCSB",yr:"Junior",f:["Maya R.","Lily C."]},
+"Bri C.":{sc:"UCSB",yr:"Sophomore",f:["Ethan L.","Diego P."]},
+"Lena G.":{sc:"UCSB",yr:"Grad student",f:["Priya S."]},
+"Omar F.":{sc:"UCSB",yr:"Freshman",f:["Jordan T."]},
+"Mateo D.":{sc:"UCSB",yr:"Sophomore",f:["Ethan L."]},
+"Hannah J.":{sc:"UCSB",yr:"Junior",f:["Camila V.","Sam K."]},
+"Lily C.":{sc:"UCSB",yr:"Junior",f:["Ava P.","Tyler S."]},
+"Marcus B.":{sc:"UCSB",yr:"Senior",f:["Kai N."]},
+"Aisha N.":{sc:"UCSB",yr:"Sophomore",f:[]},
+"Diego P.":{sc:"UCSB",yr:"Senior",f:["Zoe H.","Bri C."]}};
+let S={name:"Lauren Dent",year:"Freshman",phone:"",role:"Rider",view:"list",mt:null,wo:false,fm:false,vis:true,screen:"welcome",tab:"rides",mode:"find",filter:"All",sel:null,email:"",booked:[],posted:[],chats:{},chat:null,cback:"trips",
+friends:["Dani M.","Ava P.","Zoe H.","Kai N.","Camila V."],incoming:["Tyler S.","Bri C."],sent:[],
+post:{kind:"drive",from:IVN,dest:"",women:false,day:"Sat",time:"2:00 PM",seats:3,fare:5,touched:false,miles:8,pick:"The Loop bus stop"}};
 let trips=[
-{id:1,name:"Maya R.",sc:"UCSB",yr:"Junior",r:4.9,n:41,dest:"Costco",day:"Sat",time:"2:00 PM",seats:3,left:2,price:3,car:"Gray Honda Civic",pick:"The Loop bus stop"},
-{id:2,name:"Jordan T.",sc:"SBCC",yr:"Sophomore",r:4.8,n:23,dest:"Trader Joe’s",day:"Fri",time:"5:30 PM",seats:3,left:3,price:2,car:"Blue Toyota RAV4",pick:"Embarcadero Hall"},
-{id:3,name:"Priya S.",sc:"UCSB",yr:"Senior",r:5.0,n:67,dest:"SB Airport",day:"Sun",time:"6:15 AM",seats:3,left:1,price:6,car:"White Subaru Outback",pick:"Pardall & Embarcadero",women:true},
-{id:4,name:"Ethan L.",sc:"UCSB",yr:"Grad",r:4.7,n:18,dest:"State Street",day:"Sat",time:"7:00 PM",seats:4,left:3,price:3,car:"Black Mazda 3",pick:"The Loop bus stop"},
-{id:5,name:"Camila V.",sc:"UCSB",yr:"Junior",r:4.9,n:52,dest:"LAX",day:"Fri",time:"10:00 AM",seats:3,left:2,price:10,car:"Red Kia Soul",pick:"Embarcadero Hall",women:true},
-{id:6,name:"Sam K.",sc:"SBCC",yr:"Sophomore",r:4.6,n:12,dest:"Cottage Hospital",day:"Mon",time:"8:15 AM",seats:2,left:1,price:4,car:"Silver Nissan Sentra",pick:"Pardall & Embarcadero"}];
+{id:1,name:"Maya R.",sc:"UCSB",yr:"Junior",r:4.9,n:41,from:IVN,dest:"Costco",day:"Sat",time:"2:00 PM",seats:3,left:2,fare:6,car:"Gray Honda Civic",pick:"The Loop bus stop"},
+{id:2,name:"Jordan T.",sc:"UCSB",yr:"Sophomore",r:4.8,n:23,from:IVN,dest:"Trader Joe’s",day:"Fri",time:"5:30 PM",seats:3,left:3,fare:8,car:"Blue Toyota RAV4",pick:"Embarcadero Hall"},
+{id:3,name:"Priya S.",sc:"UCSB",yr:"Senior",r:5.0,n:67,from:IVN,dest:"SB Airport",day:"Sun",time:"6:15 AM",seats:3,left:1,fare:7,car:"White Subaru Outback",pick:"Pardall & Embarcadero",women:true},
+{id:4,name:"Ethan L.",sc:"UCSB",yr:"Grad student",r:4.7,n:18,from:IVN,dest:"State Street",day:"Sat",time:"7:00 PM",seats:7,left:5,fare:16,car:"Gray Honda Odyssey minivan",pick:"The Loop bus stop"},
+{id:5,name:"Camila V.",sc:"UCSB",yr:"Junior",r:4.9,n:52,from:IVN,dest:"LAX",day:"Fri",time:"10:00 AM",seats:3,left:2,fare:150,car:"Red Kia Soul",pick:"Embarcadero Hall",women:true},
+{id:6,name:"Sam K.",sc:"UCSB",yr:"Sophomore",r:4.6,n:12,from:IVN,dest:"Cottage Hospital",day:"Mon",time:"8:15 AM",seats:2,left:1,fare:18,car:"Silver Nissan Sentra",pick:"Pardall & Embarcadero"},
+{id:7,name:"Noah W.",sc:"UCSB",yr:"Senior",r:4.8,n:30,from:"LAX",dest:IVN,day:"Sun",time:"4:00 PM",seats:3,left:1,fare:140,car:"Green Toyota Prius",pick:"LAX Terminal 1 curb"}];
 let reqs=[
-{name:"Lily C.",dest:"Ralphs",day:"Thu",time:"4–6 PM",riders:1,bag:"Groceries"},
-{name:"Marcus B.",dest:"Amtrak",day:"Sat",time:"8–10 AM",riders:2,bag:"2 suitcases"},
-{name:"Aisha N.",dest:"Costco",day:"Sun",time:"12–3 PM",riders:1,bag:"Groceries"},
-{name:"Diego P.",dest:"LAX",day:"Fri",time:"9–11 AM",riders:1,bag:"1 suitcase"}];
+{name:"Lily C.",from:IVN,dest:"Ralphs",day:"Thu",time:"4–6 PM",riders:1,bag:"Groceries"},
+{name:"Marcus B.",from:IVN,dest:"Amtrak",day:"Sat",time:"8–10 AM",riders:2,bag:"2 suitcases"},
+{name:"Aisha N.",from:IVN,dest:"Costco",day:"Sun",time:"12–3 PM",riders:1,bag:"Groceries"},
+{name:"Diego P.",from:IVN,dest:"LAX",day:"Fri",time:"9–11 AM",riders:1,bag:"1 suitcase"}];
 const $=s=>document.querySelector(s);
 const ic=(d,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px">${d}</svg>`;
-const I={car:s=>ic('<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16M6 16v2M18 16v2"/>',s),plus:s=>ic('<path d="M12 5v14M5 12h14"/>',s),cal:s=>ic('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',s),user:s=>ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',s),pin:s=>ic('<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',s),check:s=>ic('<path d="M5 12l4 4 10-10"/>',s),dollar:s=>ic('<path d="M12 3v18M16 7h-5a3 3 0 000 6h2a3 3 0 010 6H8"/>',s),chat:s=>ic('<path d="M4 5h16v11H9l-5 4z"/>',s)};
+const I={car:s=>ic('<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16M6 16v2M18 16v2"/>',s),plus:s=>ic('<path d="M12 5v14M5 12h14"/>',s),cal:s=>ic('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',s),user:s=>ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',s),users:s=>ic('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.5 0 4.5 1.5 4.5 4"/>',s),pin:s=>ic('<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',s),check:s=>ic('<path d="M5 12l4 4 10-10"/>',s),dollar:s=>ic('<path d="M12 3v18M16 7h-5a3 3 0 000 6h2a3 3 0 010 6H8"/>',s),chat:s=>ic('<path d="M4 5h16v11H9l-5 4z"/>',s),send:s=>ic('<path d="M4 12l16-8-6 16-3-7z"/>',s)};
 const go=(o)=>{Object.assign(S,o);render()};
 function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;$("#app").appendChild(d);setTimeout(()=>d.remove(),2200)}
-const ini=n=>n.split(" ").map(x=>x[0]).join("");
+const ini=n=>n.split(" ").map(x=>x[0]).join("").slice(0,2);
+const e=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nm=n=>n==IVN?"Isla Vista":e(n.length>18?n.slice(0,17)+"…":n);
+const fmt=n=>{n=Math.round(n*100)/100;return "$"+(n%1===0?n:n.toFixed(2))};
+const dur=m=>m<60?m+" min":Math.floor(m/60)+" hr"+(m%60?" "+m%60+" min":"");
+const sug=mi=>Math.max(5,Math.round(mi*1.5));
+const now=()=>new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+const list=a=>a.length<3?a.join(" and "):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+const canon=n=>{n=(n||"").trim().replace(/'/g,"’");return Object.keys(PL).find(k=>k.toLowerCase()==n.toLowerCase())||n};
+const hav=(a,b)=>{const R=3958.8,r=Math.PI/180,dl=(b[0]-a[0])*r,dg=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+function rt(a,b,m){
+a=canon(a);b=canon(b);
+if(!a||!b||a.toLowerCase()==b.toLowerCase())return null;
+if(PL[a]&&PL[b]){
+const k=a==IVN&&IVT[b]?IVT[b]:b==IVN&&IVT[a]?IVT[a]:null;
+if(k)return{mi:k[0],min:k[1]};
+const h=hav(PL[a].ll,PL[b].ll);var mi=h*(h<15?1.3:1.15)}
+else if(m>0)mi=m;else return null;
+mi=mi<20?Math.round(mi*10)/10:Math.round(mi);
+return{mi,min:Math.round(mi/(mi<20?26:55)*60)+3}}
+// friends
+const mut=n=>((PEOPLE[n]||{f:[]}).f).filter(x=>S.friends.includes(x));
+const isFM=n=>S.friends.includes(n)||mut(n).length>0;
+const fTag=n=>S.friends.includes(n)?'<span class="tag g">Friend</span>':mut(n).length?`<span class="tag">${mut(n).length} mutual</span>`:"";
+function mutHTML(n){const m=mut(n),fr=S.friends.includes(n);
+return `<div class="row" style="margin-top:12px">${m.length?`<div class="stack">${m.slice(0,3).map(x=>`<div class="av">${ini(x)}</div>`).join("")}</div>`:""}<p style="font-size:13px">${fr?"You’re friends. ":""}${m.length?`${list(m)} ${m.length>1?"are":"is a"} mutual friend${m.length>1?"s":""}.`:(fr?"":"No mutual friends yet.")}</p></div>`}
+// maps
+const CO=[[-120,292],[20,292],[55,296],[80,306],[105,298],[135,294],[165,302],[190,298],[215,284],[250,276],[290,274],[330,278],[375,288],[420,298],[455,308],[490,312],[520,312],[548,302],[580,294],[630,286],[700,278],[820,274]];
+const smooth=pts=>{let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const a=pts[i-1]||pts[i],b=pts[i],c=pts[i+1],f=pts[i+2]||c;d+=`C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(f[0]-b[0])/6} ${c[1]-(f[1]-b[1])/6} ${c[0]} ${c[1]}`}return d};
+const N={A0:[-60,169],A1:[40,172],A2:[105,172],A3:[205,178],A4:[250,182],A5:[330,186],A6:[390,205],A7:[455,224],A8:[500,234],A9:[545,243],A10:[620,254],A11:[780,268],
+H0:[-60,214],H1:[40,214],H2:[105,212],H3:[205,215],H4:[250,222],HA:[280,225],H5:[330,229],
+E1:[55,252],E2:[105,250],E3:[150,248],E4:[200,243],L3:[250,262],
+C1:[330,260],C2:[372,272],C3:[410,282],C4:[455,294],C5:[515,295],C6:[548,289],C7:[600,282],C8:[680,274],
+P1:[392,245],P2:[392,262],K1:[430,268],K2:[470,276],K3:[505,284],S0:[545,200],S2:[545,262],CP:[500,222]};
+const ROADS={fw:[["A0","A1","A2","A3","A4","A5","A6","A7","A8","A9","A10","A11"]],
+art:[["H0","H1","H2","H3","H4","HA","H5"],["A2","H2","E2"],["E1","E2","E3","E4","H3"],["A4","H4","L3"],["A5","H5","C1","C2","C3","C4","C5","C6","C7","C8"],["A6","P1","P2","C3"],["P2","K1","K2","K3","C5"],["S0","A9","S2","C6"],["A8","CP"]]};
+const ADJ={};
+Object.values(ROADS).flat().forEach(l=>l.forEach((n,i)=>{if(!i)return;const a=l[i-1],d=Math.hypot(N[a][0]-N[n][0],N[a][1]-N[n][1]);(ADJ[a]=ADJ[a]||[]).push([n,d]);(ADJ[n]=ADJ[n]||[]).push([a,d])}));
+function near(p){let b=null,bd=1e9;for(const k in N){const d=Math.hypot(N[k][0]-p[0],N[k][1]-p[1]);if(d<bd){bd=d;b=k}}return b}
+function dij(s,t){const D={[s]:0},P={},Q=new Set(Object.keys(N));
+while(Q.size){let u=null;for(const k of Q)if(D[k]!=null&&(u==null||D[k]<D[u]))u=k;if(u==null||u==t)break;Q.delete(u);for(const [v,w] of ADJ[u]||[])if(D[v]==null||D[u]+w<D[v]){D[v]=D[u]+w;P[v]=u}}
+if(D[t]==null)return [s,t];const out=[];let c=t;while(c!=null){out.unshift(c);c=P[c]}return out}
+function roadPath(a,b){a=canon(a);b=canon(b);const pa=PL[a]&&PL[a].xy,pb=PL[b]&&PL[b].xy;if(!pa||!pb)return null;return [pa,...dij(near(pa),near(pb)).map(n=>N[n]),pb]}
+const plen=P=>P.reduce((s,p,i)=>i?s+Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]):0,0);
+function midPt(P){let h=plen(P)/2;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(h<=d){const f=d?h/d:0;return [P[i-1][0]+f*(P[i][0]-P[i-1][0]),P[i-1][1]+f*(P[i][1]-P[i-1][1])]}h-=d}return P[0]}
+function baseMap(k,lab,ends){
+const s_=n=>(n*k).toFixed(2),halo=`paint-order:stroke;stroke:var(--mland);stroke-width:${s_(3)}px;stroke-linejoin:round`;
+const tx=(x,y,t,sz,ex)=>`<text x="${x}" y="${y}" style="font-size:${s_(sz)}px;fill:var(--mlab);${ex||""}">${t}</text>`;
+let s=`<defs><pattern id="gr" width="${s_(14)}" height="${s_(14)}" patternUnits="userSpaceOnUse"><path d="M0 ${s_(7)}H${s_(14)}M${s_(7)} 0V${s_(14)}" style="stroke:var(--mroad);stroke-width:${s_(1.2)};fill:none"/></pattern></defs>`;
+s+=`<rect x="-400" y="-400" width="1600" height="1200" style="fill:var(--mland)"/>`;
+s+=`<path d="${smooth([[-300,100],[-100,92],[100,102],[300,90],[500,104],[700,94],[900,102]])}L900 -400L-300 -400Z" style="fill:var(--mhill)"/>`;
+for(const y of [70,48,26])s+=`<path d="${smooth([[-300,y+8],[-100,y],[100,y+10],[300,y-2],[500,y+12],[700,y+2],[900,y+8]])}" fill="none" style="stroke:var(--mhill2);stroke-width:${s_(1.2)}"/>`;
+[[112,118,225,50],[335,192,50,50],[400,150,90,48],[440,238,55,40],[505,243,85,42],[505,150,90,60]].forEach(r=>s+=`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="6" style="fill:url(#gr);opacity:.8"/>`);
+s+=`<path d="${smooth(CO)}L920 600L-220 600Z" style="fill:var(--mwater)"/><path d="${smooth(CO)}" fill="none" style="stroke:var(--msand);stroke-width:${s_(4)}"/>`;
+s+=`<path d="M549 301L553 318" style="stroke:var(--mcase);stroke-width:${s_(2.5)}"/>`;
+s+=`<ellipse cx="275" cy="264" rx="30" ry="5" style="fill:var(--mwater)"/>`;
+s+=`<path d="M112 226L222 226L222 270L205 284L190 292L165 296L135 290L112 284Z" style="fill:var(--mcampus)"/><ellipse cx="150" cy="282" rx="14" ry="4" style="fill:var(--mwater)"/>`;
+s+=`<rect x="255" y="232" width="70" height="22" rx="3" style="fill:var(--mairport)"/><path d="M262 238H318M262 247H318" style="stroke:var(--mroad);stroke-width:${s_(3)}"/>`;
+s+=`<ellipse cx="420" cy="250" rx="22" ry="11" style="fill:var(--mpark)"/><rect x="515" y="205" width="22" height="16" rx="3" style="fill:var(--mpark)"/><rect x="205" y="274" width="28" height="9" rx="3" style="fill:var(--mpark)"/>`;
+let g="";for(const x of [62,72,82,92,100])g+=`M${x} 253V298`;for(const y of [262,272,282,292])g+=`M58 ${y}H104`;
+s+=`<path d="${g}" style="stroke:var(--mroad);stroke-width:${s_(2)};fill:none"/>`;
+const R=l=>smooth(l.map(n=>N[n])),rs=`fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+s+=ROADS.art.map(l=>`<path d="${R(l)}" ${rs} style="stroke:var(--mcase);stroke-width:${s_(6.5)}"/>`).join("");
+s+=ROADS.fw.map(l=>`<path d="${R(l)}" ${rs} style="stroke:var(--mfwcase);stroke-width:${s_(10)}"/>`).join("");
+s+=ROADS.art.map(l=>`<path d="${R(l)}" ${rs} style="stroke:var(--mroad);stroke-width:${s_(4.5)}"/>`).join("");
+s+=ROADS.fw.map(l=>`<path d="${R(l)}" ${rs} style="stroke:var(--mfw);stroke-width:${s_(7)}"/>`).join("");
+for(const [x,y] of [[72,171],[478,229]])s+=`<rect x="${x-9*k}" y="${y-7*k}" width="${s_(18)}" height="${s_(14)}" rx="${s_(3)}" style="fill:var(--mfw);stroke:var(--mfwcase);stroke-width:${s_(1.2)}"/><text x="${x}" y="${y+3*k}" text-anchor="middle" style="font-size:${s_(8.5)}px;font-weight:800;fill:#333">101</text>`;
+s+=tx(165,128,"GOLETA",10,"letter-spacing:.16em;font-weight:600;"+halo)+tx(540,182,"SANTA BARBARA",10,"letter-spacing:.16em;font-weight:600;"+halo)+tx(150,264,"UCSB",9.5,"font-weight:700;text-anchor:middle;"+halo)+tx(300,350,"Pacific Ocean",12,"font-style:italic;fill:var(--mlab);opacity:.8")+tx(360,64,"Santa Ynez Mountains",11,"font-style:italic;opacity:.75");
+if(k<1.5){s+=tx(8,208,"Hollister Ave",8.5,halo)+`<text transform="rotate(-90 551 232)" x="551" y="232" style="font-size:${s_(8.5)}px;fill:var(--mlab);${halo}">State St</text>`}
+Object.entries(PL).forEach(([n,p])=>{if((ends||[]).includes(n))return;s+=`<circle cx="${p.xy[0]}" cy="${p.xy[1]}" r="${s_(3.2)}" style="fill:var(--mlab);stroke:#fff;stroke-width:${s_(1)}"/>`;if(lab)s+=`<text x="${p.xy[0]}" y="${p.xy[1]+13*k}" text-anchor="middle" style="font-size:${s_(k>1.5?7.5:9)}px;fill:var(--mlab);font-weight:600;${halo}">${n}</text>`});
+return s}
+function pinSVG(x,y,k){return `<g transform="translate(${x} ${y}) scale(${.9*k})"><path d="M0 0C-4-8-10-12-10-20A10 10 0 0 1 10-20C10-12 4-8 0 0Z" style="fill:#ea4335;stroke:#fff;stroke-width:1.5"/><circle cy="-20" r="4" style="fill:#fff"/></g>`}
+function routeLayer(P,k,r,dashed,from,to,below){
+const d="M"+P.map(p=>p[0]+" "+p[1]).join("L"),A=P[0],B=P[P.length-1],s_=n=>(n*k).toFixed(2);
+const halo=`font-size:${s_(11)}px;font-weight:700;fill:var(--tx);paint-order:stroke;stroke:var(--mland);stroke-width:${s_(3)}px;stroke-linejoin:round`;
+let s=`<path d="${d}" fill="none" style="stroke:var(--mrcase);stroke-width:${s_(9)};stroke-linecap:round;stroke-linejoin:round"/><path d="${d}" fill="none" ${dashed?`stroke-dasharray="${s_(6)} ${s_(5)}"`:""} style="stroke:#4285f4;stroke-width:${s_(5.5)};stroke-linecap:round;stroke-linejoin:round"/>`;
+s+=`<circle cx="${A[0]}" cy="${A[1]}" r="${s_(6.5)}" style="fill:#fff;stroke:#4285f4;stroke-width:${s_(3)}"/>${pinSVG(B[0],B[1],k)}`;
+s+=`<text x="${A[0]}" y="${A[1]+18*k}" text-anchor="middle" style="${halo}">${nm(from)}</text><text x="${B[0]}" y="${B[1]+15*k}" text-anchor="middle" style="${halo}">${nm(to)}</text>`;
+if(r){const m=midPt(P),t=`${dur(r.min)} · ${r.mi} mi`,wd=(t.length*6.2+18)*k;const dy=below?12:-32;s+=`<rect x="${m[0]-wd/2}" y="${m[1]+dy*k}" width="${wd}" height="${s_(21)}" rx="${s_(10.5)}" style="fill:var(--card);stroke:var(--bd);stroke-width:${s_(1)}"/><text x="${m[0]}" y="${m[1]+(dy+14.5)*k}" text-anchor="middle" style="font-size:${s_(10.5)}px;font-weight:700;fill:var(--tx)">${t}</text>`}
+return s}
+function regionalSVG(from,to,r){
+const k=620/378,s_=n=>(n*k).toFixed(2),RP=[[104,100],[180,110],[255,128],[300,146],[350,162],[435,196],[510,215],[560,245],[575,275],[582,304]];
+const P=canon(from)=="LAX"?RP.slice().reverse():RP;
+const CR=[[-60,112],[80,104],[180,114],[250,136],[320,164],[385,198],[450,224],[520,240],[575,262],[588,300],[600,330],[640,356],[720,376]];
+const halo=`paint-order:stroke;stroke:var(--mland);stroke-width:${s_(3)}px;stroke-linejoin:round`;
+const city=(x,y,n,dx)=>`<circle cx="${x}" cy="${y}" r="${s_(3)}" style="fill:var(--mlab);stroke:#fff;stroke-width:${s_(1)}"/><text x="${x+(dx||8)*k}" y="${y-6*k}" style="font-size:${s_(9.5)}px;fill:var(--mlab);font-weight:600;${halo}">${n}</text>`;
+let s=`<rect x="-200" y="-200" width="1200" height="800" style="fill:var(--mland)"/><path d="${smooth([[-100,78],[100,70],[300,92],[500,100],[700,84]])}L800 -200L-100 -200Z" style="fill:var(--mhill)"/>`;
+s+=`<path d="${smooth(CR)}L720 420L-60 420Z" style="fill:var(--mwater)"/><path d="${smooth(CR)}" fill="none" style="stroke:var(--msand);stroke-width:${s_(4)}"/>`;
+s+=`<text x="230" y="262" style="font-size:${s_(12)}px;fill:var(--mlab);font-style:italic;opacity:.8">Pacific Ocean</text><text x="520" y="190" style="font-size:${s_(10)}px;fill:var(--mlab);letter-spacing:.14em;font-weight:600;${halo}">LOS ANGELES</text>`;
+s+=city(255,128,"Ventura",-52)+city(350,162,"Camarillo",8)+city(435,196,"Thousand Oaks",-30)+city(560,265,"Santa Monica",-78);
+s+=`<text x="285" y="128" style="font-size:${s_(8.5)}px;fill:var(--mlab);${halo}">US-101</text><text x="586" y="276" style="font-size:${s_(8.5)}px;fill:var(--mlab);${halo}">I-405</text>`;
+return `<svg viewBox="30 60 620 310" style="width:100%;display:block;border-radius:12px;overflow:hidden">${s}${routeLayer(P,k,r,false,from,to,true)}</svg>`}
+function routeSVG(from,to,r){
+from=canon(from);to=canon(to);
+if(r&&r.mi>30&&PL[from]&&PL[to])return regionalSVG(from,to,r);
+let P=PL[from]&&PL[to]?roadPath(from,to):null,dashed=false;
+if(!P){const A=PL[from]?PL[from].xy:(PL[to]?[PL[to].xy[0]-90,PL[to].xy[1]-60]:[120,210]),B=PL[to]?PL[to].xy:(PL[from]?[PL[from].xy[0]+90,PL[from].xy[1]-60]:[320,170]);P=[A,B];dashed=true}
+let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;P.forEach(p=>{x1=Math.min(x1,p[0]);x2=Math.max(x2,p[0]);y1=Math.min(y1,p[1]);y2=Math.max(y2,p[1])});
+x1-=80;x2+=80;y1-=65;y2+=45;
+let w=Math.max(x2-x1,300),h=Math.max(y2-y1,176);const cx=(x1+x2)/2,cy=(y1+y2)/2;
+if(w/h<1.7)w=h*1.7;else h=w/1.7;
+const k=w/378;
+return `<svg viewBox="${cx-w/2} ${cy-h/2} ${w} ${h}" style="width:100%;display:block;border-radius:12px;overflow:hidden">${baseMap(k,k<1.2,[from,to])}${routeLayer(P,k,r,dashed,from,to)}</svg>`}
+function routeCard(from,to,miles){const r=rt(from,to,miles);
+return `<div class="card" style="padding:10px">${routeSVG(from,to,r)}${r?`<div class="stats"><div class="stat"><b>${r.mi} mi</b><span>distance</span></div><div class="stat"><b>${dur(r.min)}</b><span>drive time</span></div></div>`:""}<p class="note" style="margin-top:8px">Simplified map, not to scale.</p></div>`}
+function viewToggle(){return `<div class="seg" style="margin-bottom:12px"><button class="${S.view!="map"?"on":""}" onclick="go({view:'list'})">List</button><button class="${S.view=="map"?"on":""}" onclick="go({view:'map'})">Map</button></div>`}
+function mapView(l){const sel=l.find(t=>t.id==S.mt)||l[0],k=720/378,s_=n=>(n*k).toFixed(2);
+const pth=t=>roadPath(t.from,t.dest);
+let s=`<svg viewBox="0 0 720 400" style="width:100%;display:block;border-radius:16px;border:1px solid var(--bd);overflow:hidden">${baseMap(k,true,[])}`;
+const line=(P,on)=>{const d="M"+P.map(p=>p[0]+" "+p[1]).join("L");return `<path d="${d}" fill="none" style="stroke:var(--mrcase);stroke-width:${s_(on?9:5)};stroke-linecap:round;stroke-linejoin:round;opacity:${on?1:.7}"/><path d="${d}" fill="none" style="stroke:#4285f4;stroke-width:${s_(on?5.5:2.5)};stroke-linecap:round;stroke-linejoin:round;opacity:${on?1:.55}"/>`};
+l.forEach(t=>{const P=pth(t);if(P&&t!==sel)s+=line(P,false)});
+if(sel){const P=pth(sel);if(P)s+=line(P,true)+`<circle cx="${P[0][0]}" cy="${P[0][1]}" r="${s_(6.5)}" style="fill:#fff;stroke:#4285f4;stroke-width:${s_(3)}"/>`+pinSVG(P[P.length-1][0],P[P.length-1][1],k)}
+l.forEach(t=>{const P=pth(t);if(!P)return;const i=l.filter(x=>x.from==t.from&&x.dest==t.dest).indexOf(t),m=midPt(P),on=sel&&sel.id==t.id;
+s+=`<g onclick="go({mt:${t.id}})" style="cursor:pointer"><circle cx="${m[0]+i*14*k}" cy="${m[1]}" r="${s_(on?13:11)}" style="fill:#4285f4;stroke:${on?"#f5a524":"#fff"};stroke-width:${s_(2.5)}"/><text x="${m[0]+i*14*k}" y="${m[1]+3.5*k}" text-anchor="middle" style="font-size:${s_(9)}px;font-weight:700;fill:#fff">${ini(t.name)}</text></g>`});
+s+=`</svg><p class="note" style="margin:8px 0 12px">Tap a driver to see their route. LAX is off the map to the southeast. Simplified map, not to scale.</p>`;
+if(sel){const r=rt(sel.from,sel.dest),b=sel.seats-sel.left;s+=`<div class="card"><div class="row sp"><div class="row"><div class="av">${ini(sel.name)}</div><div><h3 style="font-size:15px">${nm(sel.from)} → ${sel.dest}</h3><p>${sel.day} · ${sel.time}${sel.women?" · Women-only":""}</p></div></div><div style="text-align:right"><div class="price">${fmt(sel.fare/(b+1))}</div><p class="cap">${fmt(sel.fare/sel.seats)} if full</p></div></div><p style="margin-top:8px">${sel.name} · ${r.mi} mi · ${dur(r.min)} · ${sel.left} of ${sel.seats} seats left</p><button class="btn" onclick="go({screen:'detail',sel:${sel.id}})">View trip</button></div>`}
+else s+=`<div class="card"><p>No drivers match this filter yet.</p></div>`;
+return s}
+// cards
+function tripCard(t){const r=rt(t.from,t.dest),b=t.seats-t.left;
+return `<div class="card" onclick="go({screen:'detail',sel:${t.id}})" style="cursor:pointer"><div class="row sp" style="align-items:flex-start"><div class="row" style="min-width:0"><div class="av">${ini(t.name)}</div><div style="min-width:0"><h3 style="font-size:15px">${nm(t.from)} → ${t.dest==IVN?"Isla Vista":t.dest}</h3><p>${t.day} · ${t.time}${t.women?" · Women-only":""}</p></div></div><div style="text-align:right;flex:none"><div class="price">${fmt(t.fare/(b+1))}</div><p class="cap">${fmt(t.fare/t.seats)} if full</p></div></div>
+<div class="row sp" style="margin-top:10px"><div class="row" style="gap:6px;flex-wrap:wrap"><span class="tag">${t.sc}</span><span style="font-size:13px">★ ${t.r}</span><p>${t.name}</p>${fTag(t.name)}</div><div class="seats ${t.seats>4?"sm":""}">${Array.from({length:t.seats},(_,i)=>`<div class="seat ${i<b?"x":""}"></div>`).join("")}</div></div>
+<p style="margin-top:8px;font-size:13px">${r.mi} mi · ${dur(r.min)}</p></div>`}
+function reqCard(r){const x=rt(r.from,r.dest);
+return `<div class="card"><div class="row sp"><div class="row"><div class="av">${ini(r.name)}</div><div><h3 style="font-size:15px">${nm(r.from)} → ${r.dest}</h3><p>${r.day} · ${r.time}</p></div></div><span class="tag y">${r.riders} rider${r.riders>1?"s":""}</span></div><div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><p>${r.name} · ${r.bag}</p>${fTag(r.name)}</div>${x?`<p style="margin-top:6px;font-size:13px">${x.mi} mi · ${dur(x.min)} · suggested fare ${fmt(sug(x.mi))}</p>`:""}<button class="btn sec" onclick="toast('Offer sent to ${r.name}')">Offer to drive</button></div>`}
 function render(){
-const sc=$("#scr"),nav=$("#nav");const main=["rides","post","trips","profile"].includes(S.screen);
+const sc=$("#scr"),nav=$("#nav");const main=["rides","post","trips","friends","profile"].includes(S.screen);
 nav.style.display=main?"flex":"none";
-if(main){nav.innerHTML=[["rides","car","Rides"],["post","plus","Post"],["trips","cal","My trips"],["profile","user","Profile"]].map(t=>`<button class="${S.screen==t[0]?"on":""}" onclick="go({screen:'${t[0]}'})"><span>${I[t[1]](22)}</span>${t[2]}</button>`).join("")}
-sc.className=S.screen=="welcome"?"blue":"";sc.innerHTML=V[S.screen]();sc.scrollTop=0;
+if(main){nav.innerHTML=[["rides","car","Rides"],["post","plus","Post"],["trips","cal","My trips"],["friends","users","Friends"],["profile","user","Profile"]].map(t=>`<button class="${S.screen==t[0]?"on":""}" onclick="go({screen:'${t[0]}'})"><span>${I[t[1]](22)}</span>${t[2]}</button>`).join("")}
+sc.className=S.screen=="welcome"?"blue":S.screen=="chat"?"chat":"";sc.innerHTML=V[S.screen]();sc.scrollTop=0;
+if(S.screen=="post")updDyn();
+if(S.screen=="chat"){const m=$(".msgs");if(m)m.scrollTop=m.scrollHeight}
 }
 const V={
 welcome:()=>`<div class="big" style="padding:0 0 20px"><div class="em" style="color:#fff">${I.car(56)}</div><h1>IV Rides</h1><p>Student carpools for Isla Vista &amp; Santa Barbara. Share a ride, split the cost.</p></div>
-<p class="note" style="text-align:center;margin:0 0 6px">For verified UCSB &amp; SBCC students</p>
-<label>School email</label><input id="em" type="email" placeholder="you@ucsb.edu or you@sbcc.edu" value="${S.email}">
+<p class="note" style="text-align:center;margin:0 0 6px">For verified UCSB students</p>
+<label>School email</label><input id="em" type="email" placeholder="you@ucsb.edu" value="${e(S.email)}">
 <div class="note" id="err"></div>
 <button class="btn" onclick="sendCode()">Send verification code</button>
-<p class="note" style="text-align:center">Prototype: any @ucsb.edu or @sbcc.edu address works.</p>`,
-code:()=>`<button class="back" onclick="go({screen:'welcome'})">‹ Back</button><h2>Check your email</h2><p>We sent a 6-digit code to ${S.email}.</p>
+<p class="note" style="text-align:center">Prototype: any @ucsb.edu address works.</p>`,
+code:()=>`<button class="back" onclick="go({screen:'welcome'})">‹ Back</button><h2>Check your email</h2><p>We sent a 6-digit code to ${e(S.email)}.</p>
 <label>Verification code</label><input id="cd" value="482915" inputmode="numeric" maxlength="6" style="letter-spacing:6px;text-align:center;font-size:22px">
 <button class="btn" onclick="go({screen:'profsetup'})">Verify</button>`,
 profsetup:()=>`<h2 style="color:var(--ok)">${I.check(22)} Email verified</h2><p>Set up your profile so others know who they’re riding with.</p>
-<label>Name</label><input id="nm" value="${S.name}"><label>Class year</label><select id="yr">${["Freshman","Sophomore","Junior","Senior","Grad student"].map(y=>`<option ${y==S.year?"selected":""}>${y}</option>`).join("")}</select>
-<label>Phone (for ride coordination)</label><input id="ph" placeholder="(805) 555-0123" value="${S.phone}">
+<label>Name</label><input id="nm" value="${e(S.name)}"><label>Class year</label><select id="yr">${["Freshman","Sophomore","Junior","Senior","Grad student"].map(y=>`<option ${y==S.year?"selected":""}>${y}</option>`).join("")}</select>
+<label>Phone (for ride coordination)</label><input id="ph" placeholder="(805) 555-0123" value="${e(S.phone)}">
 <label>How will you use the app?</label>
 <div class="seg" style="margin-top:6px">${["Rider","Driver","Both"].map(r=>`<button class="${S.role==r?"on":""}" onclick="pickRole(this,'${r}')">${r}</button>`).join("")}</div>
 <p class="note">Drivers add license, car details and insurance later, before their first post.</p>
 <button class="btn" onclick="go({screen:'rides',name:$('#nm').value.trim()||'Lauren Dent',year:$('#yr').value,phone:$('#ph').value.trim()})">Start riding</button>`,
 rides:()=>{
 const seg=`<div class="seg"><button class="${S.mode=="find"?"on":""}" onclick="go({mode:'find'})">Find a ride</button><button class="${S.mode=="offer"?"on":""}" onclick="go({mode:'offer'})">Offer a ride</button></div>`;
-const chips=`<div class="chips"><button class="chip ${S.wo?"on":""}" onclick="go({wo:!S.wo})">Women-only</button>${DEST.map(d=>`<button class="chip ${S.filter==d?"on":""}" onclick="go({filter:'${d.replace("’","’")}'})">${d}</button>`).join("")}</div>`;
-if(S.mode=="find"){const l=trips.filter(t=>(S.filter=="All"||t.dest==S.filter)&&(!S.wo||t.women));
-return `<h1>Hi, ${S.name.split(" ")[0]}</h1><p style="margin-bottom:14px">Where to this week?</p>${seg}${chips}${viewToggle()}`+(S.view=="map"?mapView(l):l.length?l.map(t=>`<div class="card" onclick="go({screen:'detail',sel:${t.id}})" style="cursor:pointer"><div class="row sp"><div class="row"><div class="av">${ini(t.name)}</div><div><h3>${t.dest}</h3><p>${t.day} · ${t.time}${t.women?" · Women-only":""}</p></div></div><div class="price">$${t.price}</div></div>
-<div class="row sp" style="margin-top:12px"><div class="row"><span class="tag">${t.sc}</span><span style="font-size:13px">★ ${t.r}</span><p>${t.name}</p></div><div class="seats">${Array.from({length:t.seats},(_,i)=>`<div class="seat ${i<t.seats-t.left?"x":""}"></div>`).join("")}</div></div></div>`).join(""):`<div class="card"><p>No trips to ${S.filter} yet. Post a request and drivers will see it.</p><button class="btn sec" onclick="go({screen:'post',post:{...S.post,kind:'request',dest:'${S.filter}'}})">Request a ride</button></div>`)}
-return `<h1>Drivers wanted</h1><p style="margin-bottom:14px">Going somewhere anyway? Fill empty seats and cover gas.</p>${seg}
-${reqs.filter(r=>S.filter=="All"||r.dest==S.filter).length?"":""}${chips}`+reqs.filter(r=>S.filter=="All"||r.dest==S.filter).map((r,i)=>`<div class="card"><div class="row sp"><div class="row"><div class="av">${ini(r.name)}</div><div><h3>${r.dest}</h3><p>${r.day} · ${r.time}</p></div></div><span class="tag y">${r.riders} rider${r.riders>1?"s":""}</span></div><p style="margin-top:8px">${r.name} · ${r.bag}</p><button class="btn sec" onclick="toast('Offer sent to ${r.name}')">Offer to drive</button></div>`).join("")+`<button class="btn" onclick="go({screen:'post',post:{...S.post,kind:'drive'}})">Post my own trip</button>`},
-detail:()=>{const t=trips.find(x=>x.id==S.sel);return `<button class="back" onclick="go({screen:'rides'})">‹ Back</button>
-<h2>${t.dest}</h2><p>${t.day} · ${t.time} · ${t.left} of ${t.seats} seats left${t.women?" · Women-only ride":""}</p>
-<div class="card" style="margin-top:14px"><div class="row"><div class="av">${ini(t.name)}</div><div><h3>${t.name} <span class="tag g">✓ .edu verified</span></h3><p>${t.sc} · ${t.yr} · ★ ${t.r} (${t.n} rides)</p></div></div></div>
-<div class="card"><h3>Pickup</h3><p>${I.pin(15)} ${t.pick}</p><h3 style="margin-top:12px">Car</h3><p>${I.car(15)} ${t.car} · plate verified</p><h3 style="margin-top:12px">Return</h3><p>Driver can bring you back around ${t.dest=="LAX"||t.dest=="SB Airport"?"on request":"90 minutes later"}</p></div>
-<div class="card"><div class="row sp"><h3>Price per seat</h3><span class="price">$${t.price}</span></div><p class="note">Paid in app after the ride. Cancel free up to 2 hours before.</p></div>
-<button class="btn" onclick="book(${t.id})" ${t.left<1||S.booked.includes(t.id)?"disabled":""}>${S.booked.includes(t.id)?"Already claimed":"Claim a seat"}</button>`},
-confirm:()=>{const t=trips.find(x=>x.id==S.sel);return `<div class="big"><div class="em" style="color:var(--ok)">${I.check(56)}</div><h1>Seat claimed!</h1><p>${t.dest} · ${t.day} ${t.time}</p></div>
-<div class="card"><p>${I.pin(15)} Meet at <b style="color:var(--tx)">${t.pick}</b> 5 min early</p><p style="margin-top:6px">${I.car(15)} ${t.car} with ${t.name}</p><p style="margin-top:6px">${I.dollar(15)} $${t.price} charged after the ride</p></div>
-<button class="btn" onclick="toast('Chat opened (mock)')">${I.chat(16)} Message ${t.name.split(" ")[0]}</button>
+const chips=`<div class="chips"><button class="chip ${S.wo?"on":""}" onclick="go({wo:!S.wo})">Women-only</button><button class="chip ${S.fm?"on":""}" onclick="go({fm:!S.fm})">Friends &amp; mutuals</button>${DEST.map(d=>`<button class="chip ${S.filter==d?"on":""}" onclick="go({filter:'${d}'})">${d}</button>`).join("")}</div>`;
+if(S.mode=="find"){const l=trips.filter(t=>(S.filter=="All"||t.dest==S.filter)&&(!S.wo||t.women)&&(!S.fm||isFM(t.name)));
+return `<h1>Hi, ${e(S.name.split(" ")[0])}</h1><p style="margin-bottom:14px">Where to this week?</p>${seg}${chips}${viewToggle()}`+(S.view=="map"?mapView(l):l.length?l.map(tripCard).join(""):`<div class="card"><p>No trips match these filters yet. Post a request and drivers will see it.</p><button class="btn sec" onclick="go({screen:'post',post:{...S.post,kind:'request',dest:'${S.filter=="All"?"":S.filter}'}})">Request a ride</button></div>`)}
+const rl=reqs.filter(r=>(S.filter=="All"||r.dest==S.filter)&&(!S.fm||isFM(r.name)));
+return `<h1>Drivers wanted</h1><p style="margin-bottom:14px">Going somewhere anyway? Fill empty seats and cover gas.</p>${seg}${chips}`+(rl.length?rl.map(reqCard).join(""):`<div class="card"><p>No requests match these filters.</p></div>`)+`<button class="btn" onclick="go({screen:'post',post:{...S.post,kind:'drive'}})">Post my own trip</button>`},
+detail:()=>{const t=trips.find(x=>x.id==S.sel),b=t.seats-t.left,bk=S.booked.includes(t.id),sh=bk?t.fare/b:t.fare/(b+1);
+return `<button class="back" onclick="go({screen:'rides'})">‹ Back</button>
+<h2>${nm(t.from)} → ${t.dest==IVN?"Isla Vista":t.dest}</h2><p>${t.day} · ${t.time} · ${t.left} of ${t.seats} seats left${t.women?" · Women-only ride":""}</p>
+<div style="margin-top:14px">${routeCard(t.from,t.dest)}</div>
+<div class="card"><div class="row"><div class="av">${ini(t.name)}</div><div><h3>${t.name} <span class="tag g">✓ .edu verified</span></h3><p>${t.sc} · ${t.yr} · ★ ${t.r} (${t.n} rides)</p></div></div>${mutHTML(t.name)}</div>
+<div class="card"><div class="row sp"><h3>Trip fare</h3><span class="price">${fmt(t.fare)}</span></div><p style="margin-top:4px">Set by the driver. Everyone on the trip splits it evenly.</p>
+<div class="kv" style="margin-top:10px"><span>Riders so far</span><b>${b} of ${t.seats}</b></div>
+<div class="kv"><span>${bk?"Your share now":"Your share if you join"}</span><b>${fmt(sh)}</b></div>
+<div class="kv"><span>Your share if the car fills</span><b>${fmt(t.fare/t.seats)}</b></div>
+<p class="note">Charged after the ride based on the final number of riders. Cancel free up to 2 hours before.</p></div>
+<div class="card"><h3>Pickup</h3><p>${I.pin(15)} ${t.pick}</p><h3 style="margin-top:12px">Car</h3><p>${I.car(15)} ${t.car} · plate verified</p><h3 style="margin-top:12px">Return</h3><p>${t.from==IVN?`Driver can bring you back around ${t.dest=="LAX"||t.dest=="SB Airport"?"on request":"90 minutes later"}`:"One-way trip"}</p></div>
+<button class="btn" onclick="book(${t.id})" ${t.left<1||bk?"disabled":""}>${bk?"Seat claimed":"Claim a seat"}</button>
+${bk?`<button class="btn sec" onclick="openChat('t${t.id}')">${I.chat(16)} Open trip chat</button>`:`<p class="note" style="text-align:center">Trip chat opens when you claim a seat.</p>`}`},
+confirm:()=>{const t=trips.find(x=>x.id==S.sel),b=t.seats-t.left;return `<div class="big"><div class="em" style="color:var(--ok)">${I.check(56)}</div><h1>Seat claimed!</h1><p>${nm(t.from)} → ${t.dest==IVN?"Isla Vista":t.dest} · ${t.day} ${t.time}</p></div>
+<div class="card"><p>${I.pin(15)} Meet at <b style="color:var(--tx)">${t.pick}</b> 5 min early</p><p style="margin-top:6px">${I.car(15)} ${t.car} with ${t.name}</p><p style="margin-top:6px">${I.dollar(15)} Your share is <b style="color:var(--tx)">${fmt(t.fare/b)}</b> now. It drops to ${fmt(t.fare/t.seats)} if the car fills. Charged after the ride.</p></div>
+<button class="btn" onclick="openChat('t${t.id}')">${I.chat(16)} Message ${t.name.split(" ")[0]} about pickup</button>
 <button class="btn sec" onclick="toast('Trip link copied')">Share trip with a friend</button>
 <button class="btn sec" onclick="go({screen:'trips'})">View my trips</button>`},
-post:()=>{const p=S.post;const dr=p.kind=="drive";return `<h2>Post</h2><div class="seg"><button class="${dr?"on":""}" onclick="up('kind','drive')">I’m driving</button><button class="${!dr?"on":""}" onclick="up('kind','request')">I need a ride</button></div>
-<label>Destination</label><input list="dl" placeholder="Type any place or pick one" value="${p.dest}" oninput="S.post.dest=this.value"><datalist id="dl">${DEST.slice(1).map(d=>`<option value="${d}">`).join("")}</datalist>
+post:()=>{const p=S.post,dr=p.kind=="drive";return `<h2>Post</h2><div class="seg"><button class="${dr?"on":""}" onclick="up('kind','drive')">I’m driving</button><button class="${!dr?"on":""}" onclick="up('kind','request')">I need a ride</button></div>
+<label>From</label><input list="dl" placeholder="Starting point" value="${e(p.from)}" oninput="S.post.from=this.value;updDyn()">
+<label>To</label><input list="dl" placeholder="Type any place or pick one" value="${e(p.dest)}" oninput="S.post.dest=this.value;updDyn()"><datalist id="dl">${PLACES.map(d=>`<option value="${d}">`).join("")}</datalist>
+<div id="mi" style="display:none"><label>Distance in miles (estimate)</label><input type="number" min="1" step="0.5" inputmode="decimal" value="${p.miles}" oninput="S.post.miles=+this.value;updDyn()"><p class="note">Custom places don’t have a map pin in this prototype, so enter your best estimate.</p></div>
+<div id="route" style="margin-top:12px"></div>
 <div class="row"><div style="flex:1"><label>Day</label><select onchange="S.post.day=this.value">${["Fri","Sat","Sun","Mon","Tue","Wed","Thu"].map(d=>`<option ${d==p.day?"selected":""}>${d}</option>`).join("")}</select></div>
 <div style="flex:1"><label>${dr?"Time":"Time window"}</label><select onchange="S.post.time=this.value">${["8:00 AM","12:00 PM","2:00 PM","5:00 PM","Flexible"].map(d=>`<option ${d==p.time?"selected":""}>${d}</option>`).join("")}</select></div></div>
-<label>${dr?"Open seats":"Riders in your group"}: <span id="sv">${p.seats}</span></label><input type="range" min="1" max="4" value="${p.seats}" oninput="S.post.seats=+this.value;$('#sv').textContent=this.value">
-${dr?`<label>Price per seat (max $10): <span id="pv" class="price" style="font-size:16px">$${p.price}</span></label><input type="range" min="1" max="10" value="${p.price}" oninput="S.post.price=+this.value;$('#pv').textContent='$'+this.value"><p class="note">Suggested for this trip: $3–$5. Max $10 per seat.</p>
-<p class="note">Est. earnings if full: <b id="ern">$${p.price*p.seats}</b></p>`:`<p class="note">Drivers heading your way will see your request and can offer to take you.</p>`}
+<label>${dr?"Open seats":"Riders in your group"}: <span id="sv">${p.seats}</span></label><input type="range" min="1" max="7" value="${p.seats}" oninput="S.post.seats=+this.value;$('#sv').textContent=this.value;updDyn()"><p class="note">${dr?"Up to 7 open seats, for cars that fit 8 with the driver.":"Up to 7 riders per request."}</p>
+${dr?`<label>Pickup spot</label><select onchange="S.post.pick=this.value">${["The Loop bus stop","Embarcadero Hall","Pardall & Embarcadero","I’ll message riders"].map(d=>`<option ${d==p.pick?"selected":""}>${d}</option>`).join("")}</select>
+<label>Trip fare (riders split this)</label><div class="row"><input id="fare" type="number" min="5" step="1" inputmode="decimal" value="${p.fare}" oninput="S.post.fare=+this.value;S.post.touched=true;updDyn()"><button class="sbtn sec" style="margin-top:6px;padding:13px 12px" onclick="useSug()">Use suggested</button></div><div id="fdyn"></div>`:`<p class="note">Drivers heading your way will see your request and can offer to take you.</p>`}
 <div class="card row sp" style="margin:16px 0 0"><div><h3>Women-only</h3><p>${dr?"Only women can claim seats":"Match me with women drivers only"}</p></div><button class="sw ${p.women?"on":""}" onclick="S.post.women=!S.post.women;this.classList.toggle('on')"><i></i></button></div>
 <button class="btn" onclick="submitPost()">${dr?"Post trip":"Post request"}</button>`},
-trips:()=>{const all=S.booked.map(id=>trips.find(t=>t.id==id));return `<h2>My trips</h2>`+(all.length||S.posted.length?all.map(t=>`<div class="card"><div class="row sp"><h3>${t.dest}</h3><span class="tag g">Booked</span></div><p>${t.day} · ${t.time} · ${t.name}</p><p class="note">${I.pin(13)} ${t.pick}</p></div>`).join("")+S.posted.map(t=>`<div class="card"><div class="row sp"><h3>${t.dest}</h3><span class="tag ${t.kind=="drive"?"":"y"}">${t.kind=="drive"?"You’re driving":"Requested"}</span></div><p>${t.day} · ${t.time} · ${t.seats} ${t.kind=="drive"?"seats @ $"+t.price:"rider(s)"}${t.women?" · Women-only":""}</p></div>`).join(""):`<div class="card"><p>No upcoming trips yet. Find a ride or post one.</p></div>`)+`<h3 style="margin:16px 0 8px">Past</h3><div class="card"><div class="row sp"><h3>Trader Joe’s</h3><span>★ 5</span></div><p>Last Sun · with Dani M. · $2</p></div>`},
-profile:()=>`<div class="big" style="padding:10px 0 20px"><div class="av" style="width:80px;height:80px;font-size:28px;margin:0 auto 10px">${ini(S.name)}</div><h2 style="margin:0">${S.name}</h2><p>${/sbcc/.test(S.email)?"SBCC":"UCSB"} · ${S.year}</p><span class="tag g" style="margin-top:8px;display:inline-block">✓ ${S.email||"you@ucsb.edu"}</span></div>
-<div class="row" style="margin-bottom:12px"><div class="card" style="flex:1;text-align:center;margin:0"><h2 style="margin:0">4.9</h2><p>Rating</p></div><div class="card" style="flex:1;text-align:center;margin:0"><h2 style="margin:0">14</h2><p>Rides</p></div><div class="card" style="flex:1;text-align:center;margin:0"><h2 style="margin:0">$${38+S.posted.filter(p=>p.kind=="drive").reduce((a,p)=>a+p.price*p.seats,0)}</h2><p>Earned</p></div></div>
-<div class="card"><h3>Account</h3><p style="margin-top:6px">Role: ${S.role}<br>Phone: ${S.phone||"Not added"}</p></div>
+trips:()=>{const all=S.booked.map(id=>trips.find(t=>t.id==id));
+const booked=all.map(t=>{const b=t.seats-t.left,r=rt(t.from,t.dest);return `<div class="card"><div class="row sp"><h3 style="font-size:15px">${nm(t.from)} → ${t.dest==IVN?"Isla Vista":t.dest}</h3><span class="tag g">Booked</span></div><p>${t.day} · ${t.time} · ${t.name}</p><p class="note">${I.pin(13)} ${t.pick} · ${r.mi} mi · ${dur(r.min)}</p><div class="row sp" style="margin-top:10px"><p style="font-size:13px">Your share: <b style="color:var(--tx)">${fmt(t.fare/b)}</b></p><button class="sbtn" onclick="openChat('t${t.id}')">${I.chat(14)} Chat</button></div></div>`}).join("");
+const posted=S.posted.map(t=>{const dr=t.kind=="drive";return `<div class="card"><div class="row sp"><h3 style="font-size:15px">${nm(t.from)} → ${t.dest==IVN?"Isla Vista":nm(t.dest)}</h3><span class="tag ${dr?"":"y"}">${dr?"You’re driving":"Requested"}</span></div><p>${t.day} · ${t.time}${t.women?" · Women-only":""}</p><p class="note">${t.mi?`${t.mi} mi · ${dur(t.min)} · `:""}${dr?`Fare ${fmt(t.fare)}, split by up to ${t.seats} riders`:`${t.seats} rider(s)`}</p>${dr?`<div class="row sp" style="margin-top:10px"><p style="font-size:13px">${I.pin(13)} ${t.pick}</p><button class="sbtn" onclick="openChat('${t.key}')">${I.chat(14)} Chat</button></div>`:""}</div>`}).join("");
+return `<h2>My trips</h2>`+(booked||posted?booked+posted:`<div class="card"><p>No upcoming trips yet. Find a ride or post one.</p></div>`)+`<h3 style="margin:16px 0 8px">Past</h3><div class="card"><div class="row sp"><h3>Trader Joe’s</h3><span>★ 5</span></div><p>Last Sun · with Dani M. · $2</p></div>`},
+chat:()=>{const c=chatInfo(S.chat),th=S.chats[S.chat]||[];
+return `<button class="back" onclick="go({screen:S.cback||'trips'})">‹ Back</button>
+<div style="flex:none"><h2 style="margin-bottom:2px">${c.title}</h2><p>${c.sub}</p>
+<div class="card" style="margin:10px 0 8px;padding:10px"><p style="font-size:13px">${I.pin(14)} <b style="color:var(--tx)">${c.pick}</b> · ${c.when}</p>${c.car?`<p style="font-size:13px;margin-top:4px">${I.car(14)} ${c.car}</p>`:""}</div></div>
+<div class="msgs">${th.map(msgHTML).join("")}</div>
+<div class="chips" style="margin:8px 0 6px;flex:none">${c.quick.map(q=>`<button class="chip" onclick="sendMsg(this.textContent)">${q}</button>`).join("")}</div>
+<form class="cin" onsubmit="event.preventDefault();sendMsg($('#msg').value)"><input id="msg" placeholder="Message" autocomplete="off"><button type="submit" aria-label="Send">${I.send(20)}</button></form>`},
+friends:()=>`<h2>Friends</h2><p style="margin-bottom:12px">See who you know before you ride.</p>
+<input id="fq" placeholder="Search students by name" oninput="refreshFr()" style="margin:0 0 4px">
+<div id="fl">${frList("")}</div>`,
+profile:()=>`<div class="big" style="padding:10px 0 20px"><div class="av" style="width:80px;height:80px;font-size:28px;margin:0 auto 10px">${ini(S.name)}</div><h2 style="margin:0">${e(S.name)}</h2><p>UCSB · ${S.year}</p><span class="tag g" style="margin-top:8px;display:inline-block">✓ ${e(S.email||"you@ucsb.edu")}</span></div>
+<div class="row" style="margin-bottom:12px"><div class="card" style="flex:1;text-align:center;margin:0"><h2 style="margin:0">4.9</h2><p>Rating</p></div><div class="card" style="flex:1;text-align:center;margin:0"><h2 style="margin:0">${S.friends.length}</h2><p>Friends</p></div><div class="card" style="flex:1;text-align:center;margin:0"><h2 style="margin:0">${fmt(38+S.posted.filter(p=>p.kind=="drive").reduce((a,p)=>a+(p.fare||0),0))}</h2><p>Earned</p></div></div>
+<div class="card"><h3>Account</h3><p style="margin-top:6px">Role: ${S.role}<br>Phone: ${e(S.phone)||"Not added"}</p></div>
 <div class="card"><h3>Driver status</h3><p style="margin-top:6px">${S.role=="Rider"?"Rider account. Add a car to start offering rides.":"Add license, insurance and car details before your first trip."}</p></div>
+<div class="card row sp"><div><h3>Show me to mutual friends</h3><p>Mutuals can see your name and school on trips</p></div><button class="sw ${S.vis?"on":""}" onclick="S.vis=!S.vis;this.classList.toggle('on')"><i></i></button></div>
 <div class="card"><h3>Safety</h3><p style="margin-top:6px">Trusted contacts · Report or block · SOS button on trip day</p></div>
 <div class="card"><h3>Preferences</h3><p style="margin-top:6px">Women-only rides: off<br>Quarter verification renews Jan 2027</p></div>
-<button class="btn sec" onclick="go({screen:'welcome',booked:[],posted:[]})">Sign out</button>`
+<button class="btn sec" onclick="go({screen:'welcome',booked:[],posted:[],chats:{}})">Sign out</button>`
 };
-const P={"Costco":[135,118],"Trader Joe’s":[165,142],"Ralphs":[190,112],"SB Airport":[108,158],"Cottage Hospital":[270,178],"SBCC":[228,196],"State Street":[300,190],"Amtrak":[322,208],"LAX":[330,268]};
-function viewToggle(){return `<div class="seg" style="margin-bottom:12px"><button class="${S.view!="map"?"on":""}" onclick="go({view:'list'})">List</button><button class="${S.view=="map"?"on":""}" onclick="go({view:'map'})">Map</button></div>`}
-function mapView(l){const sel=l.find(t=>t.id==S.mt)||l[0];const used=new Set(l.map(t=>t.dest));
-let s=`<svg viewBox="0 0 360 300" style="width:100%;display:block;border-radius:16px;border:1px solid var(--bd);background:var(--card)"><path d="M0 195Q90 205 150 198T300 226L360 238V300H0Z" style="fill:var(--ac2)"/><text x="20" y="270" style="font-size:10px;fill:var(--mut);font-style:italic">Pacific Ocean</text>`;
-Object.entries(P).forEach(([n,p])=>{const u=used.has(n);s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${u?5:3}" style="fill:${u?"var(--ac)":"var(--mut)"}"/><text x="${p[0]}" y="${p[1]+(n=="LAX"?-9:15)}" text-anchor="middle" style="font-size:8.5px;fill:var(--tx)">${n}</text>`});
-l.forEach(t=>{const d=P[t.dest];if(!d)return;const on=sel&&sel.id==t.id;s+=`<line x1="48" y1="172" x2="${d[0]}" y2="${d[1]}" stroke-dasharray="4 3" style="stroke:var(--ac);stroke-width:${on?2.5:1.2};opacity:${on?1:.35}"/>`});
-s+=`<circle cx="48" cy="172" r="9" style="fill:var(--gold)"/><text x="48" y="191" text-anchor="middle" style="font-size:9px;font-weight:700;fill:var(--tx)">UCSB / IV</text>`;
-l.forEach(t=>{const d=P[t.dest];if(!d)return;const k=l.filter(x=>x.dest==t.dest).indexOf(t),f=.4+.2*k,x=48+f*(d[0]-48),y=172+f*(d[1]-172),on=sel&&sel.id==t.id;s+=`<g onclick="go({mt:${t.id}})" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${on?13:11}" style="fill:var(--ac);stroke:${on?"#f5a524":"#fff"};stroke-width:2.5"/><text x="${x}" y="${y+3.5}" text-anchor="middle" style="font-size:9px;font-weight:700;fill:#fff">${ini(t.name)}</text></g>`});
-s+=`</svg><p class="note" style="margin:8px 0 12px">Tap a driver to see where they’re headed. Routes start at UCSB / Isla Vista. Schematic map, not to scale.</p>`;
-s+=sel?`<div class="card"><div class="row sp"><div class="row"><div class="av">${ini(sel.name)}</div><div><h3>${sel.name} → ${sel.dest}</h3><p>${sel.day} · ${sel.time}${sel.women?" · Women-only":""}</p></div></div><div class="price">$${sel.price}</div></div><p style="margin-top:8px">${sel.left} of ${sel.seats} seats left · Pickup: ${sel.pick}</p><button class="btn" onclick="go({screen:'detail',sel:${sel.id}})">View trip</button></div>`:`<div class="card"><p>No drivers match this filter yet.</p></div>`;
-return s}
-function pickRole(b,r){S.role=r;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+// post page
+function updDyn(){const p=S.post;if(S.screen!="post"||!$("#route"))return;
+const from=canon(p.from),to=canon(p.dest),has=from&&to,same=has&&from.toLowerCase()==to.toLowerCase(),custom=has&&!(PL[from]&&PL[to]);
+$("#mi").style.display=custom&&!same?"block":"none";
+const r=rt(from,to,p.miles);
+$("#route").innerHTML=!has?`<p class="note">Enter a start and destination to see the route.</p>`:same?`<p class="note" style="color:#e5484d">Start and destination are the same.</p>`:r?routeCard(from,to,p.miles):`<p class="note">Enter an estimated distance to see the route.</p>`;
+if(p.kind!="drive")return;
+const sg=r?sug(r.mi):5;
+if(!p.touched){p.fare=sg;const f=$("#fare");if(f)f.value=sg}
+const fare=p.fare,ok=fare>=5;
+let h=`<p class="note">${r?`Suggested: <b style="color:var(--tx)">${fmt(sg)}</b> ($1.50 × ${r.mi} mi, $5 minimum). `:"Suggested: $5 minimum. "}You can set any fare from $5 up.</p>`;
+if(!ok)h+=`<p class="note" style="color:#e5484d">Minimum fare is $5.</p>`;
+else{h+=`<div class="stats">${Array.from({length:p.seats},(_,i)=>`<div class="stat"><b>${fmt(fare/(i+1))}</b><span>${i+1} rider${i?"s":""}</span></div>`).join("")}</div><p class="note">Each rider’s share by group size. Riders cover the full fare together.</p>`}
+$("#fdyn").innerHTML=h}
+function useSug(){S.post.touched=false;updDyn()}
 function up(k,v){S.post[k]=v;render()}
-function sendCode(){const e=$("#em").value.trim().toLowerCase();if(!/^[^@\s]+@(ucsb|sbcc)\.edu$/.test(e)){$("#err").textContent="Please use your @ucsb.edu or @sbcc.edu email.";$("#err").style.color="#fff";return}S.email=e;go({screen:"code"})}
+function submitPost(){const p=S.post,dr=p.kind=="drive",from=canon(p.from),dest=canon(p.dest);
+if(!from||!dest){toast("Enter a start and destination");return}
+if(from.toLowerCase()==dest.toLowerCase()){toast("Start and destination are the same");return}
+const r=rt(from,dest,p.miles);if(!r){toast("Enter an estimated distance");return}
+if(dr&&!(p.fare>=5)){toast("Minimum fare is $5");return}
+S.posted.push({...p,from,dest,mi:r.mi,min:r.min,key:"p"+(S.posted.length+1)});
+S.post={...p,dest:"",women:false,touched:false,fare:5};
+toast(dr?"Trip posted!":"Request posted!");go({screen:"trips"})}
+// chat
+function chatInfo(k){
+if(k[0]=="t"){const t=trips.find(x=>x.id==+k.slice(1)),b=t.seats-t.left;return{title:`${nm(t.from)} → ${t.dest==IVN?"Isla Vista":t.dest}`,sub:`${t.name} (driver) + ${b} rider${b>1?"s":""} · ${t.day} ${t.time}`,pick:t.pick,when:`${t.day} ${t.time}`,car:t.car,other:t.name,role:"driver",quick:["I’m at the pickup spot","Running 5 min late","Where exactly are you parked?","Thanks!"],reply:`I’ll be at ${t.pick}. Look for the ${t.car}.`}}
+const t=S.posted.find(x=>x.key==k);return{title:`${nm(t.from)} → ${t.dest==IVN?"Isla Vista":nm(t.dest)}`,sub:`You’re driving · ${t.day} ${t.time}`,pick:t.pick,when:`${t.day} ${t.time}`,car:"",other:"Lily C.",role:"rider",quick:["I’m on my way","I’m here at pickup","Running 5 min late","Please confirm your pickup spot"],reply:`I’ll be at ${t.pick}.`}}
+function openChat(k){if(!S.chats[k]){const c=chatInfo(k);S.chats[k]=k[0]=="t"?[{f:"sys",t:"Only the driver and confirmed riders can see this chat. Use it to coordinate pickup."},{f:"them",who:c.other,role:"driver",t:`Hey! I’ll meet everyone at ${c.pick} around ${c.when.split(" ").slice(1).join(" ")}. I’m driving the ${c.car}. Message here if anything changes.`,at:now()}]:[{f:"sys",t:"Riders who claim a seat join this chat. Use it to coordinate pickup."},{f:"them",who:"Lily C.",role:"rider",t:"Hi! I claimed a seat. Where should I meet you?",at:now()}]}
+go({screen:"chat",chat:k,cback:S.screen=="chat"?S.cback:S.screen})}
+function msgHTML(m){return m.f=="sys"?`<div class="sysm">${e(m.t)}</div>`:`<div class="bub ${m.f}">${m.f=="them"?`<b class="who">${e(m.who)} · ${m.role}</b>`:""}${e(m.t)}<small>${m.at}</small></div>`}
+function autoReply(t,c){const s=t.toLowerCase();
+if(/where|spot|park/.test(s))return c.reply;
+if(/late|min/.test(s))return "No worries, I can wait a few minutes.";
+if(/here|arrive|way/.test(s))return "Great, see you in a sec!";
+if(/thank/.test(s))return "Anytime!";
+return "Sounds good, thanks!"}
+function sendMsg(t){t=(t||"").trim();if(!t)return;const k=S.chat;(S.chats[k]=S.chats[k]||[]).push({f:"me",t,at:now()});render();const i=$("#msg");if(i)i.focus();
+setTimeout(()=>{const c=chatInfo(k);S.chats[k].push({f:"them",who:c.other,role:c.role,t:autoReply(t,c),at:now()});if(S.screen=="chat"&&S.chat==k)render();else toast("New message from "+c.other)},1400)}
+// friends
+function personRow(n){const p=PEOPLE[n],m=mut(n);let act;
+if(S.friends.includes(n))act='<span class="tag g">Friends</span>';
+else if(S.incoming.includes(n))act=`<button class="sbtn" onclick="acceptF('${n}')">Accept</button><button class="sbtn sec" onclick="declineF('${n}')">Decline</button>`;
+else if(S.sent.includes(n))act='<span class="tag">Requested</span>';
+else act=`<button class="sbtn" onclick="addF('${n}')">Add</button>`;
+return `<div class="prow"><div class="av">${ini(n)}</div><div style="flex:1;min-width:0"><h3 style="font-size:15px">${n}</h3><p style="font-size:12px">${p.sc} · ${p.yr}</p><p style="font-size:12px;color:var(--ac)">${m.length?`${m.length} mutual · ${m.slice(0,2).join(", ")}${m.length>2?" +"+(m.length-2):""}`:"No mutual friends"}</p></div><div class="row" style="gap:6px;flex:none">${act}</div></div>`}
+function frSec(title,names,empty){return `<h3 style="margin:14px 0 8px">${title}</h3><div class="card" style="padding:4px 14px">${names.length?names.map(personRow).join(""):`<p style="padding:10px 0">${empty}</p>`}</div>`}
+function frList(q){q=(q||"").trim().toLowerCase();
+if(q){const r=Object.keys(PEOPLE).filter(n=>n.toLowerCase().includes(q));return `<h3 style="margin:14px 0 8px">Results</h3><div class="card" style="padding:4px 14px">${r.length?r.map(personRow).join(""):`<p style="padding:10px 0">No students found.</p>`}</div>`}
+const sg=Object.keys(PEOPLE).filter(n=>!S.friends.includes(n)&&!S.incoming.includes(n)&&!S.sent.includes(n)&&mut(n).length).sort((a,b)=>mut(b).length-mut(a).length);
+return (S.incoming.length?frSec(`Friend requests (${S.incoming.length})`,S.incoming):"")+frSec(`Your friends (${S.friends.length})`,S.friends,"No friends yet. Search above to add someone.")+frSec("People you may know",sg,"No suggestions right now.")}
+function refreshFr(){const q=$("#fq"),l=$("#fl");if(l)l.innerHTML=frList(q?q.value:"")}
+function addF(n){S.sent.push(n);refreshFr();toast("Friend request sent")}
+function acceptF(n){S.incoming=S.incoming.filter(x=>x!=n);S.friends.push(n);refreshFr();toast("You and "+n+" are now friends")}
+function declineF(n){S.incoming=S.incoming.filter(x=>x!=n);refreshFr()}
+function pickRole(b,r){S.role=r;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
+function sendCode(){const m=$("#em").value.trim().toLowerCase();if(!/^[^@\s]+@ucsb\.edu$/.test(m)){$("#err").textContent="Please use your @ucsb.edu email.";$("#err").style.color="#fff";return}S.email=m;go({screen:"code"})}
 function book(id){const t=trips.find(x=>x.id==id);t.left--;S.booked.push(id);go({screen:"confirm"})}
-function submitPost(){if(!S.post.dest.trim()){toast("Enter a destination");return}S.posted.push({...S.post});S.post={...S.post,dest:"",women:false};toast(S.post.kind=="drive"?"Trip posted!":"Request posted!");go({screen:"trips"})}
-function fit(){document.documentElement.style.setProperty('--s',Math.min(1,(innerHeight-40)/820))}fit();addEventListener("resize",fit);
-document.addEventListener("input",e=>{if(S.screen=="post"&&$("#ern"))$("#ern").textContent="$"+S.post.price*S.post.seats});
+function fit(){document.documentElement.style.setProperty("--s",Math.min(1,(innerHeight-40)/820))}fit();addEventListener("resize",fit);
 render();
 </script></body></html>
